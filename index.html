@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wife Password Cracker - Just for Fun</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', monospace;
+      background-color: #000;
+      color: #00ff91;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+    }
+
+    header {
+      background-color: #111;
+      padding: 15px;
+      text-align: center;
+      color: #ff3333;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .container {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #00ffd0;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      background-color: #111;
+      color: #0f0;
+      border: 1px solid #00ff91;
+      padding: 12px;
+      width: 80%;
+      font-size: 16px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background-color: #00ff91;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00cc74;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #00ff00;
+      text-align: center;
+    }
+
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .blinking {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.1; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>⚠️ This is Just for Fun! Not Real Hacking!</header>
+
+  <div class="container">
+    <h2>👩‍💻 Wife Password Cracker</h2>
+    <input type="text" id="wifeName" placeholder="Enter Wife Name..." />
+    <button onclick="crackPassword()">Start Cracking</button>
+    <div id="result" class="blinking"></div>
+  </div>
+
+  <footer>
+    RITEEK x OFFICIAL 💥
+  </footer>
+
+  <!-- 🔊 Audio Sound -->
+  <audio id="crackSound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.wav"></audio>
+
+  <script>
+    const passwords = [];
+    const prefixList = ["angel", "baby", "love", "cutie", "sweet", "hot", "miss", "queen", "wife", "secret", "honey", "xoxo", "dream", "cute", "princess", "heart", "qwerty", "flower", "sunshine"];
+    
+    for (let i = 0; i < 100000; i++) {
+      const prefix = prefixList[Math.floor(Math.random() * prefixList.length)];
+      const number = Math.floor(1000 + Math.random() * 9000);
+      passwords.push(prefix + number);
+    }
+
+    function speak(text) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1;
+      utter.pitch = 1;
+      speechSynthesis.speak(utter);
+    }
+
+    function crackPassword() {
+      const nameInput = document.getElementById('wifeName').value.trim();
+      const result = document.getElementById('result');
+      const audio = document.getElementById('crackSound');
+
+      if (nameInput === "") {
+        result.innerHTML = "❌ Please enter a name!";
+        return;
+      }
+
+      result.classList.add('blinking');
+      result.innerHTML = "🔍 Cracking password for " + nameInput + " ...";
+
+      setTimeout(() => {
+        let cracked;
+        if (nameInput.toLowerCase() === "realme 11 pro+ 5g") {
+          cracked = "mrriteek86";
+        } else {
+          cracked = passwords[Math.floor(Math.random() * passwords.length)];
+        }
+
+        result.classList.remove('blinking');
+        result.innerHTML = `✅ Cracked Password for <b>${nameInput}</b>:<br><span style="color:#ff2c8d;">${cracked}</span>`;
+        
+        // Play sound
+        audio.play();
+
+        // Speak output
+        speak(`Password cracked for ${nameInput}, is ${cracked}`);
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
